@@ -1,0 +1,45 @@
+<p-card header="Employee Management" class="p-mb-4">
+  <ng-template pTemplate="subtitle">
+    Manage all employees efficiently with options to edit or delete.
+  </ng-template>
+
+  <div class="p-d-flex p-jc-between p-ai-center p-mb-3">
+    <h2>Employee List</h2>
+    <button pButton 
+            type="button" 
+            label="Add Employee" 
+            icon="pi pi-plus" 
+            class="p-button-success" 
+            [routerLink]="['/add-employee']">
+    </button>
+  </div>
+
+  <p-table [value]="employees" [paginator]="true" [rows]="5" [responsiveLayout]="'scroll'">
+    <ng-template pTemplate="header">
+      <tr>
+        <th pSortableColumn="id">ID <p-sortIcon field="id"></p-sortIcon></th>
+        <th pSortableColumn="name">Name <p-sortIcon field="name"></p-sortIcon></th>
+        <th pSortableColumn="department.name">Department <p-sortIcon field="department.name"></p-sortIcon></th>
+        <th>Actions</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-employee>
+      <tr>
+        <td>{{ employee.id }}</td>
+        <td>{{ employee.name }}</td>
+        <td>{{ employee.department.name }}</td>
+        <td>
+          <button pButton type="button" icon="pi pi-pencil" class="p-button-rounded p-button-info p-mr-2" (click)="editEmployee(employee)"></button>
+          <button pButton type="button" icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="deleteEmployee(employee)"></button>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="4" class="text-center">No employees found.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</p-card>

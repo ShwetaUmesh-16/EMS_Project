@@ -1,0 +1,28 @@
+<div class="dashboard-cards" style="display: flex; gap: 20px; flex-wrap: wrap;">
+
+  <p-card header="Employees" subheader="Total Employees" class="p-mb-3" style="flex: 1 1 250px;">
+    <ng-template pTemplate="content">
+      <h2 class="text-primary text-center">{{ totalEmployees }}</h2>
+      <button pButton 
+              type="button" 
+              label="View Employees" 
+              icon="pi pi-users" 
+              class="p-button-success" 
+              [routerLink]="['/employees']">
+      </button>
+    </ng-template>
+  </p-card>
+
+  <p-card header="Departments" subheader="Total Departments" class="p-mb-3" style="flex: 1 1 250px;">
+    <ng-template pTemplate="content">
+      <h2 class="text-success text-center">{{ totalDepartments }}</h2>
+      <button pButton 
+              type="button" 
+              label="View Departments" 
+              icon="pi pi-briefcase" 
+              class="p-button-info" 
+              [routerLink]="['/departments']">
+      </button>
+    </ng-template>
+  </p-card>
+

@@ -1,0 +1,41 @@
+<div class="container mt-5">
+  <div class="card shadow-lg">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">Add New Employee</h4>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="onSubmit()" #empForm="ngForm">
+        
+        <div class="mb-3">
+          <label for="name" class="form-label">Name:</label>
+          <input
+            type="text"
+            [(ngModel)]="employee.name"
+            name="name"
+            id="name"
+            class="form-control"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="department" class="form-label">Department:</label>
+          <select
+            [(ngModel)]="employee.department"
+            name="department"
+            id="department"
+            class="form-select"
+            required
+          >
+            <option value="">Select Department</option>
+            <option *ngFor="let dept of departments" [value]="dept.id">{{ dept.name }}</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">
+          Add Employee
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,54 @@
+<div class="p-d-flex p-jc-center p-mt-6">
+  <div class="card" style="width: 400px; padding: 2rem;">
+    <h2 class="p-text-center p-mb-4">Sign Up</h2>
+
+    <form (ngSubmit)="onSignup()" #signupForm="ngForm">
+
+      <div class="p-field p-mb-3">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          pInputText
+          [(ngModel)]="username"
+          name="username"
+          required
+        />
+      </div>
+
+      <div class="p-field p-mb-3">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          pPassword
+          [(ngModel)]="password"
+          name="password"
+          feedback="false"
+          required
+        />
+      </div>
+
+      <div class="p-field p-mb-4">
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          pPassword
+          [(ngModel)]="confirmPassword"
+          name="confirmPassword"
+          feedback="false"
+          required
+        />
+      </div>
+
+      <button type="submit" pButton label="Sign Up" class="p-button p-button-success w-100"></button>
+    </form>
+
+    <!-- Login Link -->
+    <div class="p-text-center p-mt-3">
+      <span>Already have an account? </span>
+      <a [routerLink]="['/login']" class="p-link" style="cursor: pointer;">Login</a>
+    </div>
+  </div>
+</div>

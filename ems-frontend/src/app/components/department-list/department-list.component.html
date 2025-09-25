@@ -1,0 +1,54 @@
+<div class="p-m-4">
+  <!-- Top Cards: Total Departments + Add Department -->
+  <div class="p-d-flex p-flex-wrap p-mb-4" style="gap: 1rem;">
+    
+    <!-- Total Departments Card -->
+    <p-card header="Departments" subheader="Total Departments" class="p-shadow-3" style="flex: 1 1 250px;">
+      <ng-template pTemplate="content">
+        <h2 class="p-text-center text-primary">{{ departments.length }}</h2>
+      </ng-template>
+    </p-card>
+
+    <!-- Add Department Card -->
+    <p-card header="Actions" class="p-shadow-3" style="flex: 1 1 250px;">
+      <ng-template pTemplate="content">
+        <div class="p-d-flex p-jc-center">
+          <button pButton type="button" label="+ Add Department" icon="pi pi-plus" class="p-button-success p-button-lg" (click)="addDepartment()"></button>
+        </div>
+      </ng-template>
+    </p-card>
+
+  </div>
+
+  <!-- Departments Table inside Card -->
+  <p-card>
+    <p-table [value]="departments" [paginator]="true" [rows]="5" [rowsPerPageOptions]="[5,10,20]" responsiveLayout="scroll">
+      
+      <ng-template pTemplate="header">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-dept>
+        <tr>
+          <td>{{ dept.id }}</td>
+          <td>{{ employee.department_name }}</td>
+          <td>
+            <button pButton type="button" icon="pi pi-pencil" class="p-button-warning p-button-sm p-mr-2" (click)="editDepartment(dept.id)"></button>
+            <button pButton type="button" icon="pi pi-trash" class="p-button-danger p-button-sm" (click)="deleteDepartment(dept.id)"></button>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="3" class="text-center text-muted">No departments found.</td>
+        </tr>
+      </ng-template>
+
+    </p-table>
+  </p-card>
+</div>

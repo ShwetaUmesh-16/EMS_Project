@@ -1,0 +1,95 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$jAQ9sEA1pMkJtyIB4d1eVQ$OQcaiC0/yRje61GWWZSrTO1daveZTvDA3n7CJjW8rT0=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "tantan",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-07-08T08:54:43.957Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "authtoken.token",
+  "pk": "fa63fd5d9e7e3d5457686459cc5ccf224ef9ff3b",
+  "fields": {
+    "user": 1,
+    "created": "2025-07-08T08:54:58.993Z"
+  }
+},
+{
+  "model": "employee.department",
+  "pk": 1,
+  "fields": {
+    "name": "HR"
+  }
+},
+{
+  "model": "employee.department",
+  "pk": 2,
+  "fields": {
+    "name": "AI"
+  }
+},
+{
+  "model": "employee.department",
+  "pk": 3,
+  "fields": {
+    "name": "Recon"
+  }
+},
+{
+  "model": "employee.department",
+  "pk": 4,
+  "fields": {
+    "name": "Accounting"
+  }
+},
+{
+  "model": "employee.department",
+  "pk": 5,
+  "fields": {
+    "name": "Research"
+  }
+},
+{
+  "model": "employee.employee",
+  "pk": 1,
+  "fields": {
+    "name": "Shweta",
+    "department": 1
+  }
+},
+{
+  "model": "employee.employee",
+  "pk": 2,
+  "fields": {
+    "name": "Tanjila",
+    "department": 3
+  }
+},
+{
+  "model": "employee.employee",
+  "pk": 3,
+  "fields": {
+    "name": "Soumya",
+    "department": 4
+  }
+},
+{
+  "model": "employee.employee",
+  "pk": 4,
+  "fields": {
+    "name": "Sudeep",
+    "department": 5
+  }
+}
+]
